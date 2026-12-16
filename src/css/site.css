@@ -96,3 +96,4 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px s
 .alt li a { color: var(--ana); display: inline-block; padding: 6px 0; }
 @media (min-width: 640px) { .alt-izgara { grid-template-columns: repeat(3, 1fr); } }
 .yazi .kart > h2:first-child { margin-top: 0; }
+[hidden] { display: none !important; }
