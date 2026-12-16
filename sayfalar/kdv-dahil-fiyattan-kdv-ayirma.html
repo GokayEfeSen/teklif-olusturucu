@@ -1,0 +1,41 @@
+<!--{
+  "baslik": "KDV Dahil Fiyattan KDV Nasıl Ayrılır? Formül ve Örnekler",
+  "aciklama": "KDV dahil bir fiyatın KDV'siz tutarını ve KDV'sini bulmanın basit formülü, %1, %10 ve %20 için çözümlü örnekler.",
+  "h1": "KDV dahil fiyattan KDV nasıl ayrılır?",
+  "menuAdi": "KDV dahil fiyattan KDV ayırma",
+  "tur": "bilgi",
+  "sss": [
+    {"s": "KDV dahil fiyatı 1,20'ye bölmek neden doğru, yüzde 20 çıkarmak neden yanlış?", "c": "Çünkü KDV, KDV'siz tutarın üzerine eklenir. 1.200 TL'nin yüzde 20'si 240 TL'dir ama gerçek KDV 200 TL'dir. Doğru sonuç için fiyatı (1 + oran) sayısına bölmek gerekir."},
+    {"s": "Kuruş farkları neden oluşur?", "c": "Bölme sonucu çoğu zaman tam kuruşa denk gelmez ve yuvarlama yapılır. Bu sitedeki hesaplayıcı yarım kuruşu yukarı yuvarlar ve KDV dahil girilen toplamı kuruşu kuruşuna korur."},
+    {"s": "Hangi ürüne hangi KDV oranı uygulanır?", "c": "Bu, ürün veya hizmetin türüne ve mevzuata bağlıdır. Site bu konuda karar vermez; doğru oran için mali müşavirinize veya GİB kaynaklarına başvurun."},
+    {"s": "Teklif formunda KDV dahil fiyat girebilir miyim?", "c": "Evet. Formda 'KDV dahil' seçeneğini işaretlerseniz KDV'siz tutar ve KDV otomatik ayrılır."}
+  ]
+}-->
+<p>Müşteriye "KDV dahil 1.200 TL" dediniz ama belgede KDV'yi ayrı göstermeniz gerekiyor. Bu durumda en sık yapılan hata, fiyatın yüzde 20'sini alıp çıkarmaktır. Bu yöntem yanlış sonuç verir. Doğrusu aşağıdaki basit formüldür.</p>
+
+<h2>Formül</h2>
+<p><strong>KDV'siz tutar = KDV dahil fiyat ÷ (1 + KDV oranı ÷ 100)</strong></p>
+<p><strong>KDV = KDV dahil fiyat − KDV'siz tutar</strong></p>
+<p>Yani %20 için 1,20'ye, %10 için 1,10'a, %1 için 1,01'e bölersiniz.</p>
+
+<h2>Çözümlü örnekler</h2>
+<table class="tablo">
+  <thead><tr><th scope="col">KDV dahil fiyat</th><th scope="col">Oran</th><th scope="col">Bölen</th><th scope="col">KDV'siz tutar</th><th scope="col">KDV</th></tr></thead>
+  <tbody>
+    <tr><td>1.200,00 TL</td><td>%20</td><td>1,20</td><td>1.000,00 TL</td><td>200,00 TL</td></tr>
+    <tr><td>550,00 TL</td><td>%10</td><td>1,10</td><td>500,00 TL</td><td>50,00 TL</td></tr>
+    <tr><td>101,00 TL</td><td>%1</td><td>1,01</td><td>100,00 TL</td><td>1,00 TL</td></tr>
+    <tr><td>99,99 TL</td><td>%20</td><td>1,20</td><td>83,33 TL</td><td>16,66 TL</td></tr>
+  </tbody>
+</table>
+<p>Son örnekte 99,99 ÷ 1,20 = 83,325 çıkar. Yuvarlanınca 83,33 TL olur; KDV de 99,99 − 83,33 = 16,66 TL olarak bulunur. Böylece toplam yine 99,99 TL'yi verir.</p>
+
+<h2>Neden yüzde çıkarmak yanlış?</h2>
+<p>KDV, KDV'siz tutarın yüzdesidir; KDV dahil tutarın değil. 1.000 TL'ye %20 KDV eklenince 1.200 TL olur. 1.200 TL'nin %20'si ise 240 TL'dir; bunu çıkarırsanız 960 TL bulursunuz ve 40 TL hata yapmış olursunuz.</p>
+
+<h2>Tersini hesaplamak: KDV hariçten KDV dahile</h2>
+<p><strong>KDV dahil fiyat = KDV'siz tutar × (1 + KDV oranı ÷ 100)</strong>. Örneğin 500 TL'ye %10 KDV eklenince 500 × 1,10 = 550 TL olur.</p>
+
+<h2>Bu hesabı elle yapmak zorunda değilsiniz</h2>
+<p>Teklif formunda "KDV dahil" seçeneğini işaretleyip fiyatlarınızı yazdığınızda KDV'siz tutar ve KDV oranlara göre ayrı ayrı hesaplanır. Birden fazla oran varsa her biri belgede ayrı satırda görünür.</p>
+<p class="ipucu">Bu sayfa bilgilendirme amaçlıdır. Hangi işleme hangi oranın uygulanacağı için mali müşavirinize danışın.</p>

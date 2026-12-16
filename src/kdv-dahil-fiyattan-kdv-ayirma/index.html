@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KDV Dahil Fiyattan KDV Nasıl Ayrılır? Formül ve Örnekler</title>
+  <meta name="description" content="KDV dahil bir fiyatın KDV'siz tutarını ve KDV'sini bulmanın basit formülü, %1, %10 ve %20 için çözümlü örnekler.">
+  <link rel="canonical" href="https://gokayefesen.github.io/teklif-olusturucu/kdv-dahil-fiyattan-kdv-ayirma/">
+  <meta property="og:title" content="KDV Dahil Fiyattan KDV Nasıl Ayrılır? Formül ve Örnekler">
+  <meta property="og:description" content="KDV dahil bir fiyatın KDV'siz tutarını ve KDV'sini bulmanın basit formülü, %1, %10 ve %20 için çözümlü örnekler.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://gokayefesen.github.io/teklif-olusturucu/kdv-dahil-fiyattan-kdv-ayirma/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Teklif Oluşturucu">
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KDV dahil fiyatı 1,20'ye bölmek neden doğru, yüzde 20 çıkarmak neden yanlış?","acceptedAnswer":{"@type":"Answer","text":"Çünkü KDV, KDV'siz tutarın üzerine eklenir. 1.200 TL'nin yüzde 20'si 240 TL'dir ama gerçek KDV 200 TL'dir. Doğru sonuç için fiyatı (1 + oran) sayısına bölmek gerekir."}},{"@type":"Question","name":"Kuruş farkları neden oluşur?","acceptedAnswer":{"@type":"Answer","text":"Bölme sonucu çoğu zaman tam kuruşa denk gelmez ve yuvarlama yapılır. Bu sitedeki hesaplayıcı yarım kuruşu yukarı yuvarlar ve KDV dahil girilen toplamı kuruşu kuruşuna korur."}},{"@type":"Question","name":"Hangi ürüne hangi KDV oranı uygulanır?","acceptedAnswer":{"@type":"Answer","text":"Bu, ürün veya hizmetin türüne ve mevzuata bağlıdır. Site bu konuda karar vermez; doğru oran için mali müşavirinize veya GİB kaynaklarına başvurun."}},{"@type":"Question","name":"Teklif formunda KDV dahil fiyat girebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Formda 'KDV dahil' seçeneğini işaretlerseniz KDV'siz tutar ve KDV otomatik ayrılır."}}]}</script>
+</head>
+<body>
+  <!-- Bu dosya araclar/uret.js ile üretildi. Değiştirmek için sayfalar/kdv-dahil-fiyattan-kdv-ayirma.html dosyasını düzenleyip "npm run uret" çalıştırın. -->
+  <header class="ust">
+    <div class="kap ust-izgara">
+      <a class="logo-yazi" href="../index.html">Teklif Oluşturucu</a>
+      <a class="ust-dugme" href="../index.html">Teklif oluştur</a>
+    </div>
+  </header>
+  <main class="kap yazi">
+    <h1>KDV dahil fiyattan KDV nasıl ayrılır?</h1>
+    
+    <p>Müşteriye "KDV dahil 1.200 TL" dediniz ama belgede KDV'yi ayrı göstermeniz gerekiyor. Bu durumda en sık yapılan hata, fiyatın yüzde 20'sini alıp çıkarmaktır. Bu yöntem yanlış sonuç verir. Doğrusu aşağıdaki basit formüldür.</p>
+
+<h2>Formül</h2>
+<p><strong>KDV'siz tutar = KDV dahil fiyat ÷ (1 + KDV oranı ÷ 100)</strong></p>
+<p><strong>KDV = KDV dahil fiyat − KDV'siz tutar</strong></p>
+<p>Yani %20 için 1,20'ye, %10 için 1,10'a, %1 için 1,01'e bölersiniz.</p>
+
+<h2>Çözümlü örnekler</h2>
+<table class="tablo">
+  <thead><tr><th scope="col">KDV dahil fiyat</th><th scope="col">Oran</th><th scope="col">Bölen</th><th scope="col">KDV'siz tutar</th><th scope="col">KDV</th></tr></thead>
+  <tbody>
+    <tr><td>1.200,00 TL</td><td>%20</td><td>1,20</td><td>1.000,00 TL</td><td>200,00 TL</td></tr>
+    <tr><td>550,00 TL</td><td>%10</td><td>1,10</td><td>500,00 TL</td><td>50,00 TL</td></tr>
+    <tr><td>101,00 TL</td><td>%1</td><td>1,01</td><td>100,00 TL</td><td>1,00 TL</td></tr>
+    <tr><td>99,99 TL</td><td>%20</td><td>1,20</td><td>83,33 TL</td><td>16,66 TL</td></tr>
+  </tbody>
+</table>
+<p>Son örnekte 99,99 ÷ 1,20 = 83,325 çıkar. Yuvarlanınca 83,33 TL olur; KDV de 99,99 − 83,33 = 16,66 TL olarak bulunur. Böylece toplam yine 99,99 TL'yi verir.</p>
+
+<h2>Neden yüzde çıkarmak yanlış?</h2>
+<p>KDV, KDV'siz tutarın yüzdesidir; KDV dahil tutarın değil. 1.000 TL'ye %20 KDV eklenince 1.200 TL olur. 1.200 TL'nin %20'si ise 240 TL'dir; bunu çıkarırsanız 960 TL bulursunuz ve 40 TL hata yapmış olursunuz.</p>
+
+<h2>Tersini hesaplamak: KDV hariçten KDV dahile</h2>
+<p><strong>KDV dahil fiyat = KDV'siz tutar × (1 + KDV oranı ÷ 100)</strong>. Örneğin 500 TL'ye %10 KDV eklenince 500 × 1,10 = 550 TL olur.</p>
+
+<h2>Bu hesabı elle yapmak zorunda değilsiniz</h2>
+<p>Teklif formunda "KDV dahil" seçeneğini işaretleyip fiyatlarınızı yazdığınızda KDV'siz tutar ve KDV oranlara göre ayrı ayrı hesaplanır. Birden fazla oran varsa her biri belgede ayrı satırda görünür.</p>
+<p class="ipucu">Bu sayfa bilgilendirme amaçlıdır. Hangi işleme hangi oranın uygulanacağı için mali müşavirinize danışın.</p>
+    <section class="sss">
+      <h2>Sık sorulan sorular</h2>
+      <h3>KDV dahil fiyatı 1,20'ye bölmek neden doğru, yüzde 20 çıkarmak neden yanlış?</h3>
+      <p>Çünkü KDV, KDV'siz tutarın üzerine eklenir. 1.200 TL'nin yüzde 20'si 240 TL'dir ama gerçek KDV 200 TL'dir. Doğru sonuç için fiyatı (1 + oran) sayısına bölmek gerekir.</p>
+      <h3>Kuruş farkları neden oluşur?</h3>
+      <p>Bölme sonucu çoğu zaman tam kuruşa denk gelmez ve yuvarlama yapılır. Bu sitedeki hesaplayıcı yarım kuruşu yukarı yuvarlar ve KDV dahil girilen toplamı kuruşu kuruşuna korur.</p>
+      <h3>Hangi ürüne hangi KDV oranı uygulanır?</h3>
+      <p>Bu, ürün veya hizmetin türüne ve mevzuata bağlıdır. Site bu konuda karar vermez; doğru oran için mali müşavirinize veya GİB kaynaklarına başvurun.</p>
+      <h3>Teklif formunda KDV dahil fiyat girebilir miyim?</h3>
+      <p>Evet. Formda 'KDV dahil' seçeneğini işaretlerseniz KDV'siz tutar ve KDV otomatik ayrılır.</p>
+    </section>
+    <p class="cagri"><a class="dugme ana" href="../index.html">Ücretsiz teklif hazırla</a></p>
+  </main>
+  <footer class="alt yazdirma-disi">
+    <div class="kap alt-izgara">
+      <nav aria-label="Meslekler"><h2>Mesleğe göre teklif</h2>
+        <ul>
+          <li><a href="../boya-badana-teklif-formu/index.html">Boya badana</a></li>
+          <li><a href="../elektrik-tesisati-teklifi/index.html">Elektrik tesisatı</a></li>
+          <li><a href="../fotograf-cekimi-teklif-ornegi/index.html">Fotoğraf çekimi</a></li>
+          <li><a href="../tadilat-fiyat-teklifi/index.html">Tadilat</a></li>
+          <li><a href="../temizlik-hizmeti-teklif-formu/index.html">Temizlik hizmeti</a></li>
+          <li><a href="../web-sitesi-fiyat-teklifi/index.html">Web sitesi</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Rehberler"><h2>Rehberler</h2>
+        <ul>
+          <li><a href="../fiyat-teklifi-nasil-yazilir/index.html">Fiyat teklifi nasıl yazılır?</a></li>
+          <li><a href="../kdv-dahil-fiyattan-kdv-ayirma/index.html">KDV dahil fiyattan KDV ayırma</a></li>
+          <li><a href="../proforma-fatura-nedir/index.html">Proforma fatura nedir?</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site"><h2>Site</h2>
+        <ul>
+          <li><a href="../index.html">Teklif oluştur</a></li>
+          <li><a href="../gizlilik-politikasi/index.html">Gizlilik politikası</a></li>
+          <li><a href="../hakkimizda/index.html">Hakkımızda</a></li>
+          <li><a href="../iletisim/index.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="kap">
+      <p>Bilgileriniz yalnızca kendi cihazınızda işlenir, sunucuya gönderilmez. Bu belge fiyat teklifidir, fatura yerine geçmez.</p>
+      <p>KDV oranları son güncelleme: 12.2026</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "teklif-olusturucu",
+  "private": true,
+  "description": "Esnaf ve serbest çalışanlar için fiyat teklifi oluşturucu",
+  "scripts": {
+    "test": "node araclar/uret.js && node --test",
+    "uret": "node araclar/uret.js"
+  }
+}

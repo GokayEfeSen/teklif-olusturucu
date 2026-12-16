@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ücretsiz Fiyat Teklifi Oluşturucu – KDV Hesaplı Teklif Formu</title>
+  <meta name="description" content="Birkaç dakikada KDV'si hesaplanmış, düzgün bir fiyat teklifi hazırlayın. Ücretsiz, üyelik gerektirmez; bilgileriniz sadece kendi cihazınızda kalır.">
+  <meta property="og:title" content="Ücretsiz Fiyat Teklifi Oluşturucu">
+  <meta property="og:description" content="KDV'si hesaplanmış fiyat teklifini telefondan birkaç dakikada hazırlayın.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gokayefesen.github.io/teklif-olusturucu/">
+  <link rel="canonical" href="https://gokayefesen.github.io/teklif-olusturucu/">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/yazdir.css">
+</head>
+<body>
+  <header class="ust yazdirma-disi">
+    <div class="kap">
+      <a class="logo-yazi" href="./">Teklif Oluşturucu</a>
+    </div>
+  </header>
+
+  <main class="kap">
+    <h1 class="yazdirma-disi">Fiyat Teklifi Oluşturucu</h1>
+    <p class="giris yazdirma-disi">Formu doldurun, toplamlar ve KDV kendiliğinden hesaplansın. Üyelik yok, ücret yok.</p>
+
+    <form id="teklif-formu" class="yazdirma-disi" novalidate autocomplete="on">
+      <section class="kart" aria-labelledby="b-firma">
+        <h2 id="b-firma">1. Firma bilgileriniz</h2>
+        <div class="izgara">
+          <label>Ad / unvan <input name="firmaAd" type="text" autocomplete="organization"></label>
+          <label>Telefon <input name="firmaTel" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label>E-posta <input name="firmaEposta" type="email" autocomplete="email"></label>
+          <label class="genis">Adres <textarea name="firmaAdres" rows="2" autocomplete="street-address"></textarea></label>
+          <label>Vergi dairesi <span class="istege">(isteğe bağlı)</span> <input name="firmaVd" type="text"></label>
+          <label>Vergi no / TCKN <span class="istege">(isteğe bağlı)</span> <input name="firmaVn" type="text" inputmode="numeric"></label>
+        </div>
+        <div class="logo-alani">
+          <label>Logo <span class="istege">(isteğe bağlı, PNG veya JPG, en fazla 5 MB)</span>
+            <input id="logo-sec" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="logo-onizleme" id="logo-onizleme" hidden>
+            <img id="logo-resim" alt="Yüklenen logo">
+            <button type="button" id="logo-kaldir" class="dugme kucuk">Logoyu kaldır</button>
+          </div>
+          <p class="ipucu" id="logo-mesaj" role="status"></p>
+        </div>
+        <p class="ipucu">Firma bilgileriniz bu cihazda saklanır, bir dahaki teklifte kendiliğinden dolar.</p>
+      </section>
+
+      <section class="kart" aria-labelledby="b-musteri">
+        <h2 id="b-musteri">2. Müşteri bilgileri</h2>
+        <div class="izgara">
+          <label>Ad / firma <input name="musteriAd" type="text"></label>
+          <label>Telefon <input name="musteriTel" type="tel" inputmode="tel"></label>
+          <label class="genis">Adres <textarea name="musteriAdres" rows="2"></textarea></label>
+        </div>
+      </section>
+
+      <section class="kart" aria-labelledby="b-teklif">
+        <h2 id="b-teklif">3. Teklif bilgileri</h2>
+        <div class="izgara uclu">
+          <label>Teklif no <input name="teklifNo" type="text"></label>
+          <label>Tarih <input name="tarih" type="date"></label>
+          <label>Geçerlilik (gün) <input name="gecerlilik" type="number" min="1" inputmode="numeric" value="15"></label>
+        </div>
+        <p class="ipucu" id="gecerlilik-metni"></p>
+      </section>
+
+      <section class="kart" aria-labelledby="b-kalem">
+        <h2 id="b-kalem">4. Kalemler</h2>
+        <fieldset class="secim">
+          <legend>Fiyatları nasıl giriyorsunuz?</legend>
+          <label class="radyo"><input type="radio" name="kdvDahil" value="hayir" checked> KDV hariç</label>
+          <label class="radyo"><input type="radio" name="kdvDahil" value="evet"> KDV dahil</label>
+        </fieldset>
+        <p class="ipucu vurgu" id="kalem-mesaj" role="status"></p>
+        <div id="kalemler" class="kalemler"></div>
+        <button type="button" id="satir-ekle" class="dugme ikincil">+ Satır ekle</button>
+        <p class="ipucu" id="kdv-uyari"></p>
+      </section>
+
+      <section class="kart" aria-labelledby="b-iskonto">
+        <h2 id="b-iskonto">5. İskonto <span class="istege">(isteğe bağlı)</span></h2>
+        <div class="izgara">
+          <label>Tür
+            <select name="iskontoTur">
+              <option value="yuzde">Yüzde (%)</option>
+              <option value="tutar">Tutar (₺, KDV hariç)</option>
+            </select>
+          </label>
+          <label>Değer <input name="iskontoDeger" type="text" inputmode="decimal" placeholder="0"></label>
+        </div>
+      </section>
+
+      <section class="kart toplamlar" aria-labelledby="b-toplam" aria-live="polite">
+        <h2 id="b-toplam">6. Toplamlar</h2>
+        <dl id="toplam-listesi"></dl>
+        <p class="yaziyla" id="yaziyla"></p>
+        <ul class="hatalar" id="hatalar"></ul>
+      </section>
+
+      <section class="kart" aria-labelledby="b-not">
+        <h2 id="b-not">7. Notlar ve şartlar</h2>
+        <label>Hazır şart ekle
+          <select id="hazir-sart">
+            <option value="">Seçin…</option>
+          </select>
+        </label>
+        <label class="genis">Notlar <textarea name="notlar" rows="5"></textarea></label>
+      </section>
+    </form>
+
+    <section class="kart yazdirma-disi" aria-labelledby="b-cikti">
+      <h2 id="b-cikti">8. Görünüm ve çıktı</h2>
+      <fieldset class="secim" id="sablon-secim">
+        <legend>Şablon</legend>
+        <label class="radyo"><input type="radio" name="sablon" value="klasik" checked> Klasik</label>
+        <label class="radyo"><input type="radio" name="sablon" value="modern"> Modern</label>
+        <label class="radyo"><input type="radio" name="sablon" value="sade"> Sade</label>
+      </fieldset>
+      <div class="dugmeler">
+        <button type="button" id="yazdir" class="dugme ana">PDF kaydet / Yazdır</button>
+        <button type="button" id="paylas" class="dugme ikincil">Paylaş</button>
+        <button type="button" id="kaydet" class="dugme ikincil">Teklifi kaydet</button>
+        <button type="button" id="yeni" class="dugme ikincil">Yeni teklif</button>
+      </div>
+      <p class="ipucu" id="durum" role="status"></p>
+      <details class="yardim">
+        <summary>PDF'i WhatsApp'tan nasıl gönderirim?</summary>
+        <ol>
+          <li>"PDF kaydet / Yazdır" butonuna basın.</li>
+          <li><strong>Bilgisayarda:</strong> Hedef olarak "PDF olarak kaydet"i seçin. <strong>iPhone'da:</strong> açılan ekranda paylaş simgesine basıp "Dosyalar'a Kaydet"i seçin. <strong>Android'de:</strong> yazıcı olarak "PDF olarak kaydet"i seçin.</li>
+          <li>WhatsApp'ta sohbeti açın, ataç (📎) simgesinden "Belge"yi seçip kaydettiğiniz PDF'i gönderin.</li>
+        </ol>
+        <p>"Paylaş" butonu teklifin kısa özetini (numara, toplam, geçerlilik) mesaj olarak gönderir.</p>
+      </details>
+    </section>
+
+    <section class="onizleme-kart" aria-labelledby="b-onizleme">
+      <h2 id="b-onizleme" class="yazdirma-disi">Önizleme</h2>
+      <div class="onizleme-kutu" id="onizleme-kutu">
+        <div id="belge-yeri"></div>
+      </div>
+    </section>
+
+    <section class="kart yazdirma-disi" aria-labelledby="b-kayit">
+      <h2 id="b-kayit">Kayıtlı teklifler</h2>
+      <p class="ipucu">Teklifleriniz sadece bu cihazda, bu tarayıcıda saklanır. Son 10 teklif tutulur. Tarayıcı verilerini silerseniz kaybolur; yedek almanızı öneririz.</p>
+      <ul class="teklif-listesi" id="teklif-listesi"></ul>
+      <div class="dugmeler">
+        <button type="button" id="yedek-indir" class="dugme ikincil">Yedeği indir</button>
+        <label class="dugme ikincil dosya-dugme">Yedeği yükle <input type="file" id="yedek-yukle" accept="application/json,.json"></label>
+      </div>
+      <p class="ipucu" id="yedek-mesaj" role="status"></p>
+    </section>
+
+    <p class="fatura-degil yazdirma-disi" id="fatura-degil"></p>
+  </main>
+
+  <!-- ALT-BASLA -->
+  <footer class="alt yazdirma-disi">
+    <div class="kap alt-izgara">
+      <nav aria-label="Meslekler"><h2>Mesleğe göre teklif</h2>
+        <ul>
+          <li><a href="boya-badana-teklif-formu/index.html">Boya badana</a></li>
+          <li><a href="elektrik-tesisati-teklifi/index.html">Elektrik tesisatı</a></li>
+          <li><a href="fotograf-cekimi-teklif-ornegi/index.html">Fotoğraf çekimi</a></li>
+          <li><a href="tadilat-fiyat-teklifi/index.html">Tadilat</a></li>
+          <li><a href="temizlik-hizmeti-teklif-formu/index.html">Temizlik hizmeti</a></li>
+          <li><a href="web-sitesi-fiyat-teklifi/index.html">Web sitesi</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Rehberler"><h2>Rehberler</h2>
+        <ul>
+          <li><a href="fiyat-teklifi-nasil-yazilir/index.html">Fiyat teklifi nasıl yazılır?</a></li>
+          <li><a href="kdv-dahil-fiyattan-kdv-ayirma/index.html">KDV dahil fiyattan KDV ayırma</a></li>
+          <li><a href="proforma-fatura-nedir/index.html">Proforma fatura nedir?</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Site"><h2>Site</h2>
+        <ul>
+          <li><a href="index.html">Teklif oluştur</a></li>
+          <li><a href="gizlilik-politikasi/index.html">Gizlilik politikası</a></li>
+          <li><a href="hakkimizda/index.html">Hakkımızda</a></li>
+          <li><a href="iletisim/index.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="kap">
+      <p>Bilgileriniz yalnızca kendi cihazınızda işlenir, sunucuya gönderilmez. Bu belge fiyat teklifidir, fatura yerine geçmez.</p>
+      <p>KDV oranları son güncelleme: 12.2026</p>
+    </div>
+  </footer>
+  <!-- ALT-BITIR -->
+
+  <template id="satir-sablon">
+    <div class="satir">
+      <label class="aciklama">Açıklama <input data-alan="aciklama" type="text"></label>
+      <label>Miktar <input data-alan="miktar" type="text" inputmode="decimal" value="1"></label>
+      <label>Birim
+        <input data-alan="birim" type="text" list="birimler" value="adet">
+      </label>
+      <label>Birim fiyat (₺) <input data-alan="birimFiyat" type="text" inputmode="decimal" placeholder="0,00"></label>
+      <label>KDV <select data-alan="kdvOrani"></select></label>
+      <div class="satir-toplam"><span class="etiket">Tutar</span> <output data-alan="tutar">0,00 ₺</output></div>
+      <button type="button" class="sil" aria-label="Bu satırı sil">Sil</button>
+    </div>
+  </template>
+  <datalist id="birimler">
+    <option value="adet"><option value="m²"><option value="m"><option value="m³"><option value="saat"><option value="gün"><option value="kg"><option value="takım"><option value="paket"><option value="hizmet"><option value="ay"><option value="yıl"><option value="ziyaret"><option value="sefer"><option value="kutu"><option value="sayfa"><option value="kişi">
+  </datalist>
+
+  <script src="js/degerler.js"></script>
+  <script src="js/hesap.js"></script>
+  <script src="js/yaziyla.js"></script>
+  <script src="js/depolama.js"></script>
+  <script src="js/hazir-kalemler.js"></script>
+  <script src="js/belge.js"></script>
+  <script src="js/uygulama.js"></script>
+</body>
+</html>

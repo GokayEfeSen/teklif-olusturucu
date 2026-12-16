@@ -1,0 +1,83 @@
+/* yazdir.css — Teklif belgesi (ekranda önizleme + A4 çıktı) ve 3 şablon */
+
+/* ---------- Belgenin kendisi (ekran ve yazıcı ortak) ---------- */
+.belge {
+  --vurgu: #1f4e79;
+  --vurgu-acik: #e8f0f8;
+  width: 210mm; min-height: 297mm; padding: 14mm 14mm 12mm;
+  background: #fff; color: #111; font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt; line-height: 1.4;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.b-ust { display: flex; justify-content: space-between; gap: 10mm; padding-bottom: 5mm; border-bottom: 2px solid var(--vurgu); margin-bottom: 6mm; }
+.b-firma { display: flex; gap: 4mm; align-items: flex-start; }
+.b-logo { max-width: 38mm; max-height: 24mm; object-fit: contain; }
+.b-firma-ad { font-size: 13pt; font-weight: 700; color: var(--vurgu); }
+.b-firma-bilgi div { white-space: pre-line; }
+.b-baslik { text-align: right; flex-shrink: 0; }
+.b-baslik-yazi { font-size: 16pt; font-weight: 800; letter-spacing: .04em; color: var(--vurgu); margin-bottom: 2mm; }
+.b-bilgi { display: grid; grid-template-columns: auto auto; gap: 0 3mm; margin: 0; }
+.b-bilgi dt { color: #555; }
+.b-bilgi dd { margin: 0; font-weight: 600; }
+.b-musteri { margin-bottom: 6mm; white-space: pre-line; }
+.b-etiket { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .05em; color: #555; }
+.b-musteri-ad { font-size: 12pt; font-weight: 700; }
+
+.b-tablo { width: 100%; border-collapse: collapse; }
+.b-tablo th { background: var(--vurgu); color: #fff; font-weight: 600; text-align: left; padding: 2mm; font-size: 9pt; }
+.b-tablo td { padding: 2mm; border-bottom: 1px solid #ddd; vertical-align: top; }
+.b-tablo tbody tr:nth-child(even) td { background: var(--vurgu-acik); }
+.b-tablo .sag { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.b-tablo .orta { text-align: center; }
+.b-aciklama { width: 40%; }
+.b-kdv-notu { font-size: 8.5pt; color: #555; margin: 1.5mm 0 4mm; }
+
+.b-toplam { margin-left: auto; width: 85mm; }
+.b-toplam dl { display: grid; grid-template-columns: 1fr auto; gap: 1mm 4mm; margin: 0; }
+.b-toplam dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.b-toplam .b-genel { font-weight: 800; font-size: 12pt; border-top: 2px solid var(--vurgu); padding-top: 1.5mm; color: var(--vurgu); }
+.b-yaziyla { font-style: italic; font-size: 9pt; margin: 2mm 0 0; }
+
+.b-notlar { margin-top: 8mm; padding: 3mm 4mm; border-left: 3px solid var(--vurgu); background: var(--vurgu-acik); }
+.b-not-metin { white-space: pre-line; }
+.b-alt { margin-top: 12mm; }
+.b-imza { text-align: right; padding-top: 14mm; font-weight: 600; }
+.b-fatura-degil { text-align: center; font-size: 8pt; color: #666; margin-top: 8mm; border-top: 1px solid #ddd; padding-top: 2mm; }
+
+/* ---------- Şablon: Modern (yeşil, başlık bandı) ---------- */
+.sablon-modern { --vurgu: #0f766e; --vurgu-acik: #e6f4f2; }
+.sablon-modern .b-ust { background: var(--vurgu); color: #fff; margin: -14mm -14mm 6mm; padding: 10mm 14mm 6mm; border-bottom: 0; }
+.sablon-modern .b-ust .b-firma-ad, .sablon-modern .b-ust .b-baslik-yazi, .sablon-modern .b-bilgi dt { color: #fff; }
+.sablon-modern .b-logo { background: #fff; padding: 1.5mm; border-radius: 2mm; }
+.sablon-modern .b-tablo th { border-radius: 0; }
+
+/* ---------- Şablon: Sade (siyah-beyaz, mürekkep dostu) ---------- */
+.sablon-sade { --vurgu: #111; --vurgu-acik: #fff; }
+.sablon-sade .b-tablo th { background: #fff; color: #111; border-bottom: 2px solid #111; }
+.sablon-sade .b-notlar { background: #fff; border: 1px solid #999; }
+
+/* ---------- Ekranda önizleme ---------- */
+@media screen {
+  .onizleme-kart { margin-bottom: 16px; }
+  .onizleme-kart h2 { margin-bottom: 8px; }
+  .onizleme-kutu { overflow: hidden; border: 1px solid #c9d3dd; border-radius: 10px; background: #dfe5ea; }
+  .onizleme-kutu #belge-yeri { transform-origin: top left; }
+  .belge { box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+}
+
+/* ---------- Yazdırma: sadece belge, A4 ---------- */
+@page { size: A4; margin: 12mm 12mm 14mm; }
+@media print {
+  html, body { background: #fff !important; margin: 0; }
+  .yazdirma-disi { display: none !important; }
+  .kap { max-width: none; padding: 0; }
+  .onizleme-kutu, .onizleme-kutu #belge-yeri { transform: none !important; height: auto !important; border: 0; overflow: visible; background: none; }
+  .belge { box-shadow: none; min-height: 0; width: auto; padding: 0; }
+  .sablon-modern .b-ust { margin: 0 0 6mm; padding: 6mm; }
+  .b-tablo thead { display: table-header-group; }   /* her sayfada başlık tekrar */
+  .b-tablo tr, .b-toplam, .b-notlar, .b-alt { break-inside: avoid; page-break-inside: avoid; }
+  .b-ust, .b-musteri { break-after: avoid; }
+  .b-alt { margin-top: 6mm; break-before: avoid; }
+  .b-imza { padding-top: 6mm; }
+  .b-fatura-degil { margin-top: 4mm; }
+}
