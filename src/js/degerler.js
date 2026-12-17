@@ -30,7 +30,17 @@
     varsayilanKdv: 20,
 
     uyariMetni: 'KDV oranları bilgilendirme amaçlıdır. Doğru oran için mali müşavirinize danışın.',
-    faturaDegilNotu: 'Bu belge fiyat teklifidir, fatura yerine geçmez.'
+    faturaDegilNotu: 'Bu belge fiyat teklifidir, fatura yerine geçmez.',
+
+    // Notlar alanına tek dokunuşla eklenebilen örnek şartlar (web ve telefon uygulaması ortak)
+    hazirSartlar: [
+      'Ödeme: İşe başlarken %50, iş tesliminde %50.',
+      'Ödeme: İş tesliminde nakit veya havale/EFT.',
+      'Teslim süresi: Onaydan itibaren … iş günü.',
+      'Malzeme fiyat değişikliklerinde teklif güncellenebilir.',
+      'Yapılan işçilik … ay garantilidir.',
+      'Teklifte yer almayan ek işler ayrıca fiyatlandırılır.'
+    ]
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Degerler;

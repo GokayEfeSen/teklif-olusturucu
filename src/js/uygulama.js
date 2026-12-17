@@ -13,14 +13,7 @@
   try { window.localStorage.setItem('teklif-olusturucu:deneme', '1'); depo = Depolama.olustur(window.localStorage); }
   catch (e) { var bellek = {}; depo = Depolama.olustur({ getItem: function (k) { return bellek[k] || null; }, setItem: function (k, v) { bellek[k] = v; } }); }
 
-  var HAZIR_SARTLAR = [
-    'Ödeme: İşe başlarken %50, iş tesliminde %50.',
-    'Ödeme: İş tesliminde nakit veya havale/EFT.',
-    'Teslim süresi: Onaydan itibaren … iş günü.',
-    'Malzeme fiyat değişikliklerinde teklif güncellenebilir.',
-    'Yapılan işçilik … ay garantilidir.',
-    'Teklifte yer almayan ek işler ayrıca fiyatlandırılır.'
-  ];
+  var HAZIR_SARTLAR = D.hazirSartlar;
   var FIRMA_ALANLARI = { ad: 'firmaAd', tel: 'firmaTel', eposta: 'firmaEposta', adres: 'firmaAdres', vd: 'firmaVd', vn: 'firmaVn' };
   var KALEM_ALANLARI = ['aciklama', 'miktar', 'birim', 'birimFiyat', 'kdvOrani'];
   var logo = '';

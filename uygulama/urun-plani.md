@@ -54,7 +54,7 @@ Esnafın telefonundan birkaç dakikada logolu, KDV'si hesaplanmış teklif hazı
 ## 7. Proje sahibinin yapacakları
 - Apple Developer (Individual) üyeliği; App Store Connect'te Paid Apps sözleşmesi, vergi ve banka bilgisi; Small Business Program başvurusu.
 - Google Play Console kişisel hesap ve kimlik doğrulaması. **Dikkat:** Yeni kişisel hesaplarda Google, üretim yayınından önce belirli sayıda test kullanıcısıyla belirli süre kapalı test şartı koyuyor (bilinen şart: 12 test kullanıcısı, 14 gün). Güncel kuralı hesap açarken Play Console'da kontrol et; test kullanıcılarını şimdiden düşünmek iyi olur.
-- 20/B istisna belgesi, özel banka hesabı; mağazalara bu hesabın girilmesi. Mali müşavirle 20/B ve Bağ-Kur görüşmesi.
+- 20/B istisna belgesi ve özel banka hesabı (sıra ve zamanlama: CLAUDE.md Bölüm 1A; başvuru mağazaya göndermeye yakın yapılır).
 - Uygulama adı, alan adı ve iletişim e-postası kararı.
 
 ## 8. Kapsam dışı (şimdilik)

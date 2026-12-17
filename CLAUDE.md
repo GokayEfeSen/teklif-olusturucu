@@ -26,7 +26,7 @@ Hedef kullanıcılar: usta, tadilatçı, boyacı, elektrikçi, klima servisi, fo
 
 ## 1A. 💰 Gelir modeli ve resmî işler (2026-12-17 kararı)
 
-Kaynak: proje sahibinin "Türkiye'de bireysel geliştirici olarak uygulamadan para kazanma" rehberi (Aralık 2026). Vergiyle ilgili her konu mali müşavire teyit ettirilir; Claude vergi kuralı uydurmaz.
+Kaynak: proje sahibinin "Türkiye'de bireysel geliştirici olarak uygulamadan para kazanma" rehberi (Aralık 2026). Kaynak 2: proje sahibinin "müşavirsiz yayın rehberi" (17.12.2026). Claude vergi kuralı uydurmaz; belirsiz konular GİB (189) veya SGK'ya (ALO 170) sorulur.
 
 - **Şirket yok.** Gelir, GVK mükerrer 20/B istisnasıyla alınır: istisna belgesi + sadece bu gelire ayrılmış banka hesabı; banka %15 stopaj keser; sınır altında beyanname, defter, fatura yok. Sınır her yıl değişir (2026: 5.300.000 TL), her yıl başında kontrol edilir.
 - **Satış sadece mağaza içinden:** iOS'ta Apple In-App Purchase, Android'de Google Play Billing. Fatura ve KDV mağazada kalır. Apple Small Business Program'a başvurulur (%15 komisyon).
@@ -37,7 +37,13 @@ Kaynak: proje sahibinin "Türkiye'de bireysel geliştirici olarak uygulamadan pa
   - Uygulama içinden web'e satış yönlendirmesi ("web'den daha ucuza al" linki vb.); mağaza kurallarına aykırıdır.
 - **Premium (uygulamada, öneri):** PDF'i tek dokunuşla WhatsApp'a gönderme, logo, tüm şablonlar, sınırsız kayıtlı teklif ve müşteri listesi. Ücretsiz sürümde temel teklif her zaman çalışır.
 - **Web'deki özellikler kısılmaz:** ücretsiz web aracı en iyi tanıtımdır ve SEO'yu besler.
-- **Proje sahibinin yapacakları (Claude yapmaz):** Apple Developer (Individual) ve Google Play Console hesapları, App Store Connect sözleşme/vergi/banka bilgileri, 20/B istisna belgesi ve özel banka hesabı, mali müşavir görüşmesi (20/B, Bağ-Kur).
+- **Proje sahibinin yapacakları, bu sırayla (Claude yapmaz; müşavir zorunlu değil):**
+  1. Bağ-Kur durumunu ALO 170'ten (SGK) sor, cevabı not al. Vergi sorusu için 189 (GİB).
+  2. Uygulamayı bitir; Apple Developer (Individual) ve Google Play Console (kişisel) hesaplarını aç.
+  3. **20/B başvurusunu mağazaya göndermeye yakın yap** (dijital.gib.gov.tr, "Sosyal İçerik Üreticiliği İstisna Belgesi Talebi"): Bağ-Kur primi başvuru tarihinden itibaren başlayabilir.
+  4. Belgeyle sadece bu gelire ayrılmış TL banka hesabı aç; IBAN'ı **1 ay içinde** Dijital Vergi Dairesi'nde bildir.
+  5. Bu hesabı App Store Connect (Paid Apps sözleşmesi, W-8BEN) ve Play Console ödeme profiline gir; Small Business Program'a başvur.
+  6. Her ocak: 20/B sınırını kontrol et, Apple üyeliğini yenile, varsa Bağ-Kur borcuna bak.
 
 ---
 
