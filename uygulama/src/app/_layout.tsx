@@ -30,6 +30,8 @@ export default function Duzen() {
           headerTitleStyle: { color: renk.yazi },
           contentStyle: { backgroundColor: renk.zemin },
           headerBackTitle: 'Geri',
+          // iPhone'da içerik başlık çubuğunun altında kalmasın
+          headerTransparent: false,
         }}
       >
         <Stack.Screen name="index" options={{ title: 'Teklifler' }} />

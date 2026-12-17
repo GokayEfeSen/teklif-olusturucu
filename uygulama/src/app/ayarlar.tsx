@@ -2,7 +2,7 @@
  * Firma bilgileri: bir kez girilir, her teklife kendiliğinden yazılır. Yazdıkça kaydedilir.
  */
 import { useState } from 'react';
-import { KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text } from 'react-native';
 import { Alan, Bolum, Dugme, renk } from '../bilesenler';
 import { depoAl } from '../depo';
 import { Degerler, SITE_ADRESI, UYGULAMA_ADI, type Firma } from '../ortak';
@@ -17,8 +17,7 @@ export default function Ayarlar() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
         <Bolum baslik="Firma bilgileri">
           <Alan etiket="Firma adı / unvan" value={firma.ad || ''} onChangeText={(v) => degistir('ad', v)} placeholder="Ör. Usta Ali Tadilat" />
           <Alan etiket="Telefon" value={firma.tel || ''} onChangeText={(v) => degistir('tel', v)} keyboardType="phone-pad" />
@@ -43,7 +42,6 @@ export default function Ayarlar() {
         </Bolum>
         <Text style={[s.not, { textAlign: 'center' }]}>{UYGULAMA_ADI}</Text>
       </ScrollView>
-    </KeyboardAvoidingView>
   );
 }
 

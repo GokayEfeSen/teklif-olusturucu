@@ -3,8 +3,8 @@
  * Parametreler: no (kayıtlı teklifi düzenle), kopya (kayıtlı tekliften yeni teklif), meslek (hazır kalemler)
  */
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Keyboard, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Alan, Bolum, Cip, Dugme, renk } from '../bilesenler';
 import { depoAl } from '../depo';
@@ -43,6 +43,13 @@ export default function TeklifDuzenle() {
   const [tarihMetin, setTarihMetin] = useState(() => BelgeHtml.tarihBicim(t.tarih));
   const [hata, setHata] = useState('');
   const duzenleme = !!p.no;
+  // Klavye açıkken alttaki toplam/kaydet çubuğu gizlenir; yazılan alan görünür kalır
+  const [klavyeAcik, setKlavyeAcik] = useState(false);
+  useEffect(() => {
+    const a = Keyboard.addListener('keyboardDidShow', () => setKlavyeAcik(true));
+    const k = Keyboard.addListener('keyboardDidHide', () => setKlavyeAcik(false));
+    return () => { a.remove(); k.remove(); };
+  }, []);
 
   const sonuc = useMemo(
     () => Hesap.hesapla({ kalemler: t.kalemler, kdvDahil: t.kdvDahil, iskonto: t.iskonto }),
@@ -66,9 +73,11 @@ export default function TeklifDuzenle() {
     const depo = depoAl();
     // Yeni teklif başka bir kayıtlı teklifin numarasını almasın
     if (no !== p.no && depo.teklifBul(no)) return setHata(no + ' numaralı bir teklif zaten var. Numarayı değiştirin.');
-    const kalemler = t.kalemler.filter((k) => k.aciklama.trim() || k.birimFiyat.trim());
+    // Fiyatı girilmemiş satırlar (ör. kullanılmayan hazır kalemler) belgeye 0,00 ₺ olarak çıkmasın
+    const kalemler = t.kalemler.filter((k) => k.birimFiyat.trim());
+    if (!kalemler.length || sonuc.genelToplam <= 0) return setHata('Teklifin tutarı 0. En az bir kaleme birim fiyat girin.');
     try {
-      depo.teklifKaydet({ ...t, teklifNo: no, tarih, kalemler: kalemler.length ? kalemler : [bosKalem()], firma: depo.firmaOku() });
+      depo.teklifKaydet({ ...t, teklifNo: no, tarih, kalemler, firma: depo.firmaOku() });
       if (p.no && p.no !== no) depo.teklifSil(p.no);
     } catch (e) {
       return setHata((e as Error).message);
@@ -80,8 +89,13 @@ export default function TeklifDuzenle() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+    <View style={{ flex: 1 }}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        automaticallyAdjustKeyboardInsets
+        contentContainerStyle={{ padding: 16, paddingBottom: 24 }}
+        keyboardShouldPersistTaps="handled"
+      >
         <Bolum baslik="Müşteri">
           <Alan etiket="Müşteri adı / firma" value={t.musteri.ad} onChangeText={(v) => musteri('ad', v)} placeholder="Ör. Ayşe Yılmaz" />
           <Alan etiket="Telefon" value={t.musteri.tel} onChangeText={(v) => musteri('tel', v)} keyboardType="phone-pad" />
@@ -182,15 +196,17 @@ export default function TeklifDuzenle() {
         )}
       </ScrollView>
 
-      <View style={[s.altCubuk, { paddingBottom: 12 + alt }]}>
-        {hata ? <Text style={[s.hata, { marginBottom: 8 }]}>{hata}</Text> : null}
-        <View style={s.satirArasi}>
-          <Text style={s.toplamEtiket}>Genel toplam</Text>
-          <Text style={s.toplam}>{Hesap.tutarBicim(sonuc.genelToplam)}</Text>
+      {!klavyeAcik && (
+        <View style={[s.altCubuk, { paddingBottom: 12 + alt }]}>
+          {hata ? <Text style={[s.hata, { marginBottom: 8 }]}>{hata}</Text> : null}
+          <View style={s.satirArasi}>
+            <Text style={s.toplamEtiket}>Genel toplam</Text>
+            <Text style={s.toplam}>{Hesap.tutarBicim(sonuc.genelToplam)}</Text>
+          </View>
+          <Dugme yazi={duzenleme ? 'Kaydet' : 'Kaydet ve hazırla'} onPress={kaydet} />
         </View>
-        <Dugme yazi={duzenleme ? 'Kaydet' : 'Kaydet ve hazırla'} onPress={kaydet} />
-      </View>
-    </KeyboardAvoidingView>
+      )}
+    </View>
   );
 }
 

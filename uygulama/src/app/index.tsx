@@ -37,6 +37,7 @@ export default function Teklifler() {
       <FlatList
         data={liste}
         keyExtractor={(t) => t.teklifNo}
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ padding: 16, paddingBottom: 100 + alt }}
         ListHeaderComponent={
           <View>

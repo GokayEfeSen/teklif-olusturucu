@@ -91,7 +91,7 @@ export default function Onizleme() {
   const kalemSayisi = sonuc.satirlar.filter((r, i) => r.tutar || teklif.kalemler[i]?.aciklama).length;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16 }}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16 }}>
       <Stack.Screen options={{ title: teklif.teklifNo }} />
       <Bolum baslik={teklif.musteri?.ad || 'Müşteri adı yok'}>
         <Text style={s.metin}>Teklif no: {teklif.teklifNo} · {BelgeHtml.tarihBicim(teklif.tarih)}</Text>
