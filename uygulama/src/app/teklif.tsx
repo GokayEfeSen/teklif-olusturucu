@@ -50,6 +50,8 @@ export default function TeklifDuzenle() {
     const k = Keyboard.addListener('keyboardDidHide', () => setKlavyeAcik(false));
     return () => { a.remove(); k.remove(); };
   }, []);
+  // Kullanıcı formu değiştirince eski uyarı kalksın
+  useEffect(() => { setHata(''); }, [t, tarihMetin]);
 
   const sonuc = useMemo(
     () => Hesap.hesapla({ kalemler: t.kalemler, kdvDahil: t.kdvDahil, iskonto: t.iskonto }),
