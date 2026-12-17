@@ -12,13 +12,32 @@ Esnafın ve serbest çalışanların, müşterilerine birkaç dakikada **düzgü
 
 Hedef kullanıcılar: usta, tadilatçı, boyacı, elektrikçi, klima servisi, fotoğrafçı, grafiker, yazılımcı, organizasyoncu gibi kişiler. Bu kişilerin çoğu teklifini bugün kâğıda yazıp fotoğrafını WhatsApp'tan gönderiyor.
 
-**Gelir:**
-1. Google'dan ücretsiz ziyaretçi ("fiyat teklifi örneği", "teklif formu", "proforma fatura örneği" gibi aramalar) + AdSense.
-2. Freemium: temel teklif ücretsiz; logo, kayıtlı müşteri listesi, sınırsız şablon gibi özellikler ücretli abonelik (sonraki aşama).
+**Öncelik (2026-12-17):** Uygulamadan para kazanmak ve vergi/resmî işlerle **olabildiğince az** uğraşmak. Gelir modeli buna göre kuruldu (bkz. Bölüm 1A).
 
-**Beklenti:** Hızlı para işi değil. İlk sürüm tamamen ücretsiz, statik ve masrafsızdır. Ücretli kısım ancak kullanıcı gelirse eklenir. Tutarsa mobil uygulaması yapılacak.
+**Gelir:**
+1. **Web sitesi ücretsiz ve reklamsızdır.** Görevi Google'dan ziyaretçi çekmek ("fiyat teklifi örneği", "teklif formu", "proforma fatura örneği" gibi aramalar) ve mobil uygulamayı tanıtmaktır.
+2. **Para mobil uygulamadan (iOS + Android) gelir.** Freemium: temel teklif ücretsiz; premium özellikler App Store / Google Play ödemesiyle satılır.
+
+**Beklenti:** Hızlı para işi değil. Masraf en az tutulur.
 
 > **Not:** Proje sahibinin ayrı bir "esnaf randevu/veresiye" projesi ve "pazaryeri kâr hesaplayıcı" projesi var. Bu projeye randevu, veresiye veya pazaryeri kâr hesabı **ekleme**. İleride birleştirme kararını proje sahibi verir.
+
+---
+
+## 1A. 💰 Gelir modeli ve resmî işler (2026-12-17 kararı)
+
+Kaynak: proje sahibinin "Türkiye'de bireysel geliştirici olarak uygulamadan para kazanma" rehberi (Aralık 2026). Vergiyle ilgili her konu mali müşavire teyit ettirilir; Claude vergi kuralı uydurmaz.
+
+- **Şirket yok.** Gelir, GVK mükerrer 20/B istisnasıyla alınır: istisna belgesi + sadece bu gelire ayrılmış banka hesabı; banka %15 stopaj keser; sınır altında beyanname, defter, fatura yok. Sınır her yıl değişir (2026: 5.300.000 TL), her yıl başında kontrol edilir.
+- **Satış sadece mağaza içinden:** iOS'ta Apple In-App Purchase, Android'de Google Play Billing. Fatura ve KDV mağazada kalır. Apple Small Business Program'a başvurulur (%15 komisyon).
+- **Yapılmayacaklar (şirket veya ek resmî iş gerektirir):**
+  - Web sitesinden ödeme alma (iyzico, PayTR, kart formu vb.).
+  - Web sitesine reklam (AdSense) koyma: reklam geliri 20/B kapsamında değil. İleride düşünülürse önce mali müşavire sorulur.
+  - Kurumlara faturalı satış / lisans.
+  - Uygulama içinden web'e satış yönlendirmesi ("web'den daha ucuza al" linki vb.); mağaza kurallarına aykırıdır.
+- **Premium (uygulamada, öneri):** PDF'i tek dokunuşla WhatsApp'a gönderme, logo, tüm şablonlar, sınırsız kayıtlı teklif ve müşteri listesi. Ücretsiz sürümde temel teklif her zaman çalışır.
+- **Web'deki özellikler kısılmaz:** ücretsiz web aracı en iyi tanıtımdır ve SEO'yu besler.
+- **Proje sahibinin yapacakları (Claude yapmaz):** Apple Developer (Individual) ve Google Play Console hesapları, App Store Connect sözleşme/vergi/banka bilgileri, 20/B istisna belgesi ve özel banka hesabı, mali müşavir görüşmesi (20/B, Bağ-Kur).
 
 ---
 
@@ -128,17 +147,20 @@ teklif-olusturucu/
 
 ## 7. Yayınlama
 
-- Ücretsiz: GitHub Pages (proje sahibinin hesabı: GokayEfeSen), Netlify veya Cloudflare Pages.
+- Web: GitHub Pages, https://gokayefesen.github.io/teklif-olusturucu/ (depo: GokayEfeSen/teklif-olusturucu). `main`'e her gönderimde testler çalışır, geçerse site yenilenir.
+- Mobil: App Store ve Google Play. Mağaza bağlantıları `site.json` içindeki `magaza` alanına yazılınca web sitesindeki "uygulamayı indir" alanları kendiliğinden güncellenir.
 - Yayınlamadan, hesap açmadan veya GitHub'a göndermeden (push) önce proje sahibine sorulmalı.
 
 ---
 
 ## 8. Yol haritası
 
-1. **Hafta 1:** Proje yapısı, `hesap.js` + `yaziyla.js` + testler, teklif formu.
-2. **Hafta 2:** A4 yazdırma görünümü, şablonlar, logo, localStorage kayıt, paylaş butonu.
-3. **Hafta 3:** 5–6 meslek sayfası, bilgi sayfaları, gizlilik/iletişim, sitemap, yayınlama.
-4. **Sonrası:** Search Console, yeni meslek sayfaları, AdSense başvurusu. Kullanıcı gelirse: hesap + bulut kayıt + ücretli abonelik (ödeme altyapısı ve şirket/vergi konuları o zaman proje sahibiyle konuşulur).
+1. ✅ **Hafta 1–3 (web):** form, hesaplar, PDF, şablonlar, kayıt, meslek ve bilgi sayfaları, yayın, Search Console.
+2. **Web'i yeni modele uyarlama:** AdSense planı çıkarıldı, "uygulama yakında / indir" alanları.
+3. **Uygulama adı + alan adı + iletişim e-postası** (proje sahibi karar verecek).
+4. **Mobil uygulama (Expo, React Native, TypeScript):** önce ürün planı (onaylanır), sonra ücretsiz sürüm, sonra mağaza içi satın alma ile premium.
+5. **Mağazalar:** hesaplar, mağaza sayfaları, gizlilik politikası, inceleme ve yayın.
+6. **Sonrası:** yeni meslek sayfaları. Gelir büyür veya 20/B sınırına yaklaşılırsa şirket konusu proje sahibi ve mali müşavirle konuşulur.
 
 ---
 
@@ -149,7 +171,8 @@ teklif-olusturucu/
 - Vergi oranlarını ve kuralları **uydurma**; emin değilsen işaretle ve kaynağını söyle.
 - Dosya veya klasör silmeden önce sor.
 - Şifre ve API anahtarlarını asla dosyalara yazma; gerekirse `.env` (git'e eklenmeden) öner ve değeri proje sahibine bırak.
-- Hesap açma, AdSense, hosting veya ödeme sistemi kaydı gibi işlemleri **proje sahibi kendisi yapar.**
+- Hesap açma, hosting, mağaza, vergi veya ödeme sistemi kaydı gibi işlemleri **proje sahibi kendisi yapar.**
+- Web sitesine ödeme alma, reklam veya kurumsal satış ekleme; uygulamaya mağaza dışı satış linki koyma (Bölüm 1A).
 - GitHub'a gönderme (push), yayınlama veya ücretli bir şey seçmeden önce sor.
 - İçerik özgün olsun; başka sitelerin metinleri veya şablonları kopyalanmasın.
 - Her özellik bitince: test et, tarayıcıda göster, kısa bir özet ver.

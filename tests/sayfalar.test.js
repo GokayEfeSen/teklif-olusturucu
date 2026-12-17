@@ -76,3 +76,18 @@ test('sitemap tüm sayfaları içerir, robots sitemap gösterir', () => {
   slugs.forEach(s => assert.ok(sm.includes('/' + s + '/'), 'sitemap: ' + s));
   assert.ok(/Sitemap: https:\/\//.test(fs.readFileSync(path.join(SRC, 'robots.txt'), 'utf8')));
 });
+
+test('reklam ve web ödemesi yok (gelir modeli, CLAUDE.md 1A)', () => {
+  dosyalar.forEach(d => {
+    const h = oku(d);
+    assert.ok(!/adsbygoogle|googlesyndication|iyzico|paytr/i.test(h), d + ': reklam veya ödeme kodu bulundu');
+  });
+});
+
+test('ana sayfa ve meslek/rehber sayfalarında uygulama alanı var', () => {
+  dosyalar.forEach(d => {
+    const h = oku(d);
+    const genel = /gizlilik-politikasi|hakkimizda|iletisim/.test(d);
+    assert.equal(h.includes('id="b-uygulama"'), !genel, d);
+  });
+});

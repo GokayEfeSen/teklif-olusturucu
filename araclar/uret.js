@@ -67,6 +67,20 @@ function altKisim(sayfalar, onEk) {
   </footer>`;
 }
 
+// "Uygulamayı indir" alanı. Mağaza bağlantıları site.json > magaza içinde; boşsa "yakında" yazar.
+function uygulamaBolumu() {
+  const m = site.magaza || {};
+  const linkler = [
+    m.appStore ? `<a class="dugme ana" href="${kacis(m.appStore)}" rel="noopener">App Store'dan indir</a>` : '',
+    m.googlePlay ? `<a class="dugme ana" href="${kacis(m.googlePlay)}" rel="noopener">Google Play'den indir</a>` : ''
+  ].filter(Boolean).join('\n        ');
+  return `<section class="kart uygulama yazdirma-disi" aria-labelledby="b-uygulama">
+      <h2 id="b-uygulama">${linkler ? 'Telefon uygulaması' : 'Telefon uygulaması yakında'}</h2>
+      <p>Teklifinizi telefondan hazırlayın, PDF'i tek dokunuşla WhatsApp'tan gönderin. Logonuz, müşterileriniz ve eski teklifleriniz hep elinizin altında.</p>
+      ${linkler ? `<div class="dugmeler">\n        ${linkler}\n      </div>` : '<p class="ipucu">iPhone ve Android uygulaması hazırlanıyor. Bu site ücretsiz olarak kullanılmaya devam edecek.</p>'}
+    </section>`;
+}
+
 function kalemTablosu(meslek) {
   const h = HazirKalemler[meslek];
   if (!h) throw new Error('hazir-kalemler.js içinde "' + meslek + '" yok');
@@ -132,6 +146,7 @@ function sayfaYaz(s, sayfalar) {
     ${s.govde.trim().replace(/\{\{eposta\}\}/g, kacis(site.eposta))}
     ${sss.html}
     <p class="cagri"><a class="dugme ana" href="../index.html${s.meslek ? '?meslek=' + encodeURIComponent(s.meslek) : ''}">Ücretsiz teklif hazırla</a></p>
+    ${s.tur === 'genel' ? '' : uygulamaBolumu()}
   </main>
   ${altKisim(sayfalar, '../')}
 </body>
@@ -145,8 +160,12 @@ function sayfaYaz(s, sayfalar) {
 function anaSayfaAltKisim(sayfalar) {
   const dosya = path.join(SRC, 'index.html');
   const ham = fs.readFileSync(dosya, 'utf8');
-  const yeni = ham.replace(/<!-- ALT-BASLA -->[\s\S]*<!-- ALT-BITIR -->/, `<!-- ALT-BASLA -->\n  ${altKisim(sayfalar, '')}\n  <!-- ALT-BITIR -->`);
-  if (yeni === ham && !ham.includes('<!-- ALT-BASLA -->')) throw new Error('src/index.html içinde ALT-BASLA / ALT-BITIR işaretleri yok');
+  ['ALT', 'UYGULAMA'].forEach(ad => {
+    if (!ham.includes(`<!-- ${ad}-BASLA -->`) || !ham.includes(`<!-- ${ad}-BITIR -->`)) throw new Error(`src/index.html içinde ${ad}-BASLA / ${ad}-BITIR işaretleri yok`);
+  });
+  const yeni = ham
+    .replace(/<!-- ALT-BASLA -->[\s\S]*<!-- ALT-BITIR -->/, `<!-- ALT-BASLA -->\n  ${altKisim(sayfalar, '')}\n  <!-- ALT-BITIR -->`)
+    .replace(/<!-- UYGULAMA-BASLA -->[\s\S]*<!-- UYGULAMA-BITIR -->/, `<!-- UYGULAMA-BASLA -->\n    ${uygulamaBolumu()}\n    <!-- UYGULAMA-BITIR -->`);
   fs.writeFileSync(dosya, yeni);
 }
 

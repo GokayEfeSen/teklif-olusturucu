@@ -1,5 +1,9 @@
 {
   "ad": "Teklif Oluşturucu",
   "adres": "https://gokayefesen.github.io/teklif-olusturucu/",
-  "eposta": "BURAYA-E-POSTA"
+  "eposta": "BURAYA-E-POSTA",
+  "magaza": {
+    "appStore": "",
+    "googlePlay": ""
+  }
 }

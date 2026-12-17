@@ -97,3 +97,5 @@ input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px s
 @media (min-width: 640px) { .alt-izgara { grid-template-columns: repeat(3, 1fr); } }
 .yazi .kart > h2:first-child { margin-top: 0; }
 [hidden] { display: none !important; }
+.uygulama { border-color: var(--ana); background: var(--ana-acik); }
+.uygulama .dugme { text-decoration: none; display: inline-flex; align-items: center; }
