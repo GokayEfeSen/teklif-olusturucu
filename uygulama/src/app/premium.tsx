@@ -21,6 +21,7 @@ const OZELLIKLER = [
 const SARTLAR = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 function bildir(mesaj: string) {
+  if (!mesaj) return;
   if (Platform.OS === 'web') window.alert(mesaj);
   else Alert.alert('Premium', mesaj);
 }
@@ -72,7 +73,7 @@ export default function PremiumEkrani() {
 
       {__DEV__ ? (
         <View style={s.gelistirici}>
-          <Text style={s.not}>Geliştirici denemesi (mağaza sürümünde görünmez): Premium’u aç</Text>
+          <Text style={[s.not, { flex: 1 }]}>Geliştirici denemesi (mağaza sürümünde görünmez): Premium’u aç</Text>
           <Switch value={p.gelistiriciPremium} onValueChange={p.gelistiriciAyarla} accessibilityLabel="Geliştirici denemesi: Premium'u aç" />
         </View>
       ) : null}

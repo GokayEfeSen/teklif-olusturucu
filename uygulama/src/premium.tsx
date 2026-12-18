@@ -171,7 +171,10 @@ export function PremiumSaglayici({ children }: { children: ReactNode }) {
       const sonuc = await durumKontrol();
       if (sonuc === null) return 'Mağazaya ulaşılamadı. Daha sonra tekrar deneyin.';
       return sonuc ? 'Premium aboneliğiniz geri yüklendi.' : 'Bu hesapta aktif bir Premium abonelik bulunamadı.';
-    } catch {
+    } catch (e) {
+      // Kullanıcı Apple/Google girişini iptal ettiyse mesaj gösterme.
+      const kod = (e as { code?: string }).code;
+      if (kod === iap.ErrorCode.UserCancelled) return '';
       return 'Geri yükleme yapılamadı. Daha sonra tekrar deneyin.';
     } finally {
       setMesgul(false);
