@@ -11,6 +11,7 @@ import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-nativ
 import { Bolum, Dugme, renk } from '../bilesenler';
 import { depoAl } from '../depo';
 import { BelgeHtml, Hesap, UYGULAMA_ADI, Yaziyla } from '../ortak';
+import { UCRETSIZ_TEKLIF_SINIRI, usePremium } from '../premium';
 
 // A4, PostScript noktası cinsinden (1 pt = 1/72 inç)
 const A4 = { width: 595, height: 842 };
@@ -36,6 +37,7 @@ export default function Onizleme() {
   const { no } = useLocalSearchParams<{ no: string }>();
   const teklif = no ? depoAl().teklifBul(no) : null;
   const [mesgul, setMesgul] = useState(false);
+  const { premium } = usePremium();
 
   if (!teklif) {
     return (
@@ -46,8 +48,14 @@ export default function Onizleme() {
     );
   }
 
-  // Ücretsiz sürümde belgenin en altına küçük bir not eklenir (premium'da kalkacak).
-  const { html, sonuc } = BelgeHtml.olustur(teklif, { hazirlandiNotu: UYGULAMA_ADI + ' ile hazırlandı.' });
+  // Premium: logo ve seçilen şablon. Ücretsiz: Klasik şablon + en altta küçük "ile hazırlandı" notu.
+  const { html, sonuc } = BelgeHtml.olustur(
+    teklif,
+    premium
+      ? { logo: true, sablon: depoAl().tercihOku().sablon }
+      : { hazirlandiNotu: UYGULAMA_ADI + ' ile hazırlandı.' }
+  );
+  const kopyaSinirda = !premium && depoAl().teklifler().length >= UCRETSIZ_TEKLIF_SINIRI;
 
   async function pdfPaylas() {
     if (Platform.OS === 'web') {
@@ -104,7 +112,7 @@ export default function Onizleme() {
         <Dugme yazi={mesgul ? 'PDF hazırlanıyor…' : 'PDF olarak gönder (WhatsApp vb.)'} onPress={pdfPaylas} disabled={mesgul} />
         <Dugme tur="ikincil" yazi="Önizle / yazdır" onPress={yazdir} />
         <Dugme tur="ikincil" yazi="Düzenle" onPress={() => router.push({ pathname: '/teklif', params: { no: teklif.teklifNo } })} />
-        <Dugme tur="ikincil" yazi="Kopyala (yeni teklif)" onPress={() => router.push({ pathname: '/teklif', params: { kopya: teklif.teklifNo } })} />
+        <Dugme tur="ikincil" yazi="Kopyala (yeni teklif)" onPress={() => (kopyaSinirda ? router.push('/premium') : router.push({ pathname: '/teklif', params: { kopya: teklif.teklifNo } }))} />
         <Dugme tur="tehlike" yazi="Sil" onPress={sil} />
       </View>
       <Text style={s.not}>PDF bu telefonda hazırlanır; teklifiniz hiçbir sunucuya gönderilmez.</Text>

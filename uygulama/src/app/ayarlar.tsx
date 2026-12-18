@@ -1,14 +1,55 @@
 /*
  * Firma bilgileri: bir kez girilir, her teklife kendiliğinden yazılır. Yazdıkça kaydedilir.
  */
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import * as ImagePicker from 'expo-image-picker';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Linking, ScrollView, StyleSheet, Text } from 'react-native';
-import { Alan, Bolum, Dugme, renk } from '../bilesenler';
+import { Image, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alan, Bolum, Cip, Dugme, renk } from '../bilesenler';
 import { depoAl } from '../depo';
-import { Degerler, SITE_ADRESI, UYGULAMA_ADI, type Firma } from '../ortak';
+import { BelgeHtml, Degerler, SITE_ADRESI, UYGULAMA_ADI, type Firma } from '../ortak';
+import { usePremium } from '../premium';
 
 export default function Ayarlar() {
   const [firma, setFirma] = useState<Firma>(() => depoAl().firmaOku());
+
+  const [sablon, setSablon] = useState(() => depoAl().tercihOku().sablon || 'klasik');
+  const [logoHata, setLogoHata] = useState('');
+  const { premium } = usePremium();
+
+  // Logo telefondaki fotoğraflardan seçilir, en fazla 300 px genişliğe küçültülür ve sadece telefonda saklanır.
+  async function logoSec() {
+    if (!premium) return router.push('/premium');
+    setLogoHata('');
+    try {
+      const secim = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
+      if (secim.canceled || !secim.assets[0]) return;
+      const kaynak = secim.assets[0];
+      const islem = ImageManipulator.manipulate(kaynak.uri);
+      if (kaynak.width > 300) islem.resize({ width: 300 });
+      const sonuc = await (await islem.renderAsync()).saveAsync({ base64: true, format: SaveFormat.PNG });
+      if (!sonuc.base64) throw new Error('Resim okunamadı.');
+      if (sonuc.base64.length > 700000) return setLogoHata('Bu resim çok büyük. Daha sade bir logo seçin.');
+      const yeni = { ...firma, logo: 'data:image/png;base64,' + sonuc.base64 };
+      setFirma(yeni);
+      depoAl().firmaKaydet(yeni);
+    } catch (e) {
+      setLogoHata('Logo eklenemedi: ' + (e as Error).message);
+    }
+  }
+
+  function logoKaldir() {
+    const { logo: _eski, ...kalan } = firma;
+    setFirma(kalan);
+    depoAl().firmaKaydet(kalan);
+  }
+
+  function sablonSec(ad: string) {
+    if (!premium && ad !== 'klasik') return router.push('/premium');
+    setSablon(ad);
+    depoAl().tercihKaydet({ sablon: ad });
+  }
 
   function degistir(alan: keyof Firma, deger: string) {
     const yeni = { ...firma, [alan]: deger };
@@ -26,6 +67,31 @@ export default function Ayarlar() {
           <Alan etiket="Vergi dairesi (isteğe bağlı)" value={firma.vd || ''} onChangeText={(v) => degistir('vd', v)} />
           <Alan etiket="Vergi no / TC kimlik no (isteğe bağlı)" value={firma.vn || ''} onChangeText={(v) => degistir('vn', v)} keyboardType="number-pad" />
           <Text style={s.not}>Yazdıklarınız kendiliğinden kaydedilir.</Text>
+        </Bolum>
+
+        <Bolum baslik={'Logo' + (premium ? '' : ' (Premium)')}>
+          {firma.logo ? (
+            <View style={s.logoSatir}>
+              <Image source={{ uri: firma.logo }} style={s.logo} resizeMode="contain" accessibilityLabel="Firma logosu" />
+              <Text accessibilityRole="button" style={s.kaldir} onPress={logoKaldir}>Logoyu kaldır</Text>
+            </View>
+          ) : null}
+          <Dugme tur="ikincil" yazi={firma.logo ? 'Logoyu değiştir' : 'Logo ekle'} onPress={logoSec} />
+          {logoHata ? <Text style={[s.not, { color: renk.hata }]}>{logoHata}</Text> : null}
+          {firma.logo && !premium ? <Text style={s.not}>Logo, Premium aktifken tekliflerde görünür.</Text> : null}
+        </Bolum>
+
+        <Bolum baslik={'Teklif görünümü' + (premium ? '' : ' (Modern ve Sade: Premium)')}>
+          <View style={s.cipler}>
+            {Object.keys(BelgeHtml.SABLONLAR).map((k) => (
+              <Cip key={k} yazi={BelgeHtml.SABLONLAR[k].ad} secili={(premium ? sablon : 'klasik') === k} onPress={() => sablonSec(k)} />
+            ))}
+          </View>
+        </Bolum>
+
+        <Bolum baslik="Premium">
+          <Text style={s.metin}>{premium ? 'Premium aktif. Teşekkürler!' : 'Logo, şablonlar, sınırsız teklif ve müşteri listesi.'}</Text>
+          <Dugme tur="ikincil" yazi={premium ? 'Premium ve abonelik' : 'Premium’u incele'} onPress={() => router.push('/premium')} />
         </Bolum>
 
         <Bolum baslik="Verileriniz">
@@ -48,4 +114,8 @@ export default function Ayarlar() {
 const s = StyleSheet.create({
   metin: { fontSize: 15, color: renk.yazi, lineHeight: 22, marginBottom: 12 },
   not: { fontSize: 13, color: renk.soluk, marginTop: 4 },
+  logoSatir: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  logo: { width: 120, height: 70, backgroundColor: renk.zemin, borderRadius: 6 },
+  kaldir: { color: renk.hata, fontSize: 15, fontWeight: '600', padding: 8 },
+  cipler: { flexDirection: 'row', flexWrap: 'wrap' },
 });

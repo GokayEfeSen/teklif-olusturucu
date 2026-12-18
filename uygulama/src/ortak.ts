@@ -50,7 +50,8 @@ export const HazirKalemler: Record<string, { ad: string; kalemler: { aciklama: s
   require('../../src/js/hazir-kalemler');
 
 export const BelgeHtml: {
-  olustur(veri: Teklif, secenek?: { hazirlandiNotu?: string }): { html: string; sonuc: HesapSonucu };
+  olustur(veri: Teklif, secenek?: { hazirlandiNotu?: string; logo?: boolean; sablon?: string }): { html: string; sonuc: HesapSonucu };
+  SABLONLAR: Record<string, { ad: string }>;
   sonGecerlilik(iso: string, gun: string | number): string;
   tarihBicim(iso: string): string;
 } = require('./belge-html');
@@ -63,14 +64,17 @@ export type Depo = {
   teklifBul(no: string): Teklif | null;
   teklifSil(no: string): void;
   sonrakiTeklifNo(yil: number): string;
+  tercihOku(): { sablon?: string };
+  tercihKaydet(t: { sablon?: string }): void;
 };
 export const Depolama: {
-  olustur(depo: { getItem(k: string): string | null; setItem(k: string, v: string): void }): Depo;
+  olustur(depo: { getItem(k: string): string | null; setItem(k: string, v: string): void }, secenek?: { azamiTeklif?: number }): Depo;
   AZAMI_TEKLIF: number;
 } = require('../../src/js/depolama');
 
 // Uygulama adı henüz kesin değil; karar verilince sadece burası değişir.
 export const UYGULAMA_ADI = 'Teklif Oluşturucu';
+export type Musteri = { ad: string; tel: string; adres: string };
 export const SITE_ADRESI = 'https://gokayefesen.github.io/teklif-olusturucu/';
 
 export function bugunIso(): string {

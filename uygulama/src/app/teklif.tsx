@@ -2,12 +2,14 @@
  * Teklif düzenle: müşteri, kalemler, iskonto, notlar. Toplam altta canlı görünür.
  * Parametreler: no (kayıtlı teklifi düzenle), kopya (kayıtlı tekliften yeni teklif), meslek (hazır kalemler)
  */
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Alan, Bolum, Cip, Dugme, renk } from '../bilesenler';
-import { depoAl } from '../depo';
+import { depoAl, musteriKaydet } from '../depo';
+import { UCRETSIZ_TEKLIF_SINIRI, usePremium } from '../premium';
+import { secilenMusteriyiAl } from './musteriler';
 import {
   BelgeHtml, bosKalem, bugunIso, Degerler, Hesap, HazirKalemler, tarihOku, type Kalem, type Teklif,
 } from '../ortak';
@@ -43,6 +45,14 @@ export default function TeklifDuzenle() {
   const [tarihMetin, setTarihMetin] = useState(() => BelgeHtml.tarihBicim(t.tarih));
   const [hata, setHata] = useState('');
   const duzenleme = !!p.no;
+  const { premium } = usePremium();
+  // Müşteriler ekranından dönünce seçilen müşteri forma yazılır
+  useFocusEffect(
+    useCallback(() => {
+      const m = secilenMusteriyiAl();
+      if (m) setT((e) => ({ ...e, musteri: { ad: m.ad, tel: m.tel, adres: m.adres } }));
+    }, [])
+  );
   // Klavye açıkken alttaki toplam/kaydet çubuğu gizlenir; yazılan alan görünür kalır
   const [klavyeAcik, setKlavyeAcik] = useState(false);
   useEffect(() => {
@@ -73,6 +83,9 @@ export default function TeklifDuzenle() {
     const tarih = tarihOku(tarihMetin);
     if (!tarih) return setHata('Tarihi GG.AA.YYYY biçiminde yazın (ör. 17.12.2026).');
     const depo = depoAl();
+    if (!premium && !depo.teklifBul(p.no || '') && depo.teklifler().length >= UCRETSIZ_TEKLIF_SINIRI) {
+      return setHata('Ücretsiz sürümde ' + UCRETSIZ_TEKLIF_SINIRI + ' teklif saklanır. Eskilerden birini silin ya da Premium’a geçin.');
+    }
     // Yeni teklif başka bir kayıtlı teklifin numarasını almasın
     if (no !== p.no && depo.teklifBul(no)) return setHata(no + ' numaralı bir teklif zaten var. Numarayı değiştirin.');
     // Fiyatı girilmemiş satırlar (ör. kullanılmayan hazır kalemler) belgeye 0,00 ₺ olarak çıkmasın
@@ -81,6 +94,7 @@ export default function TeklifDuzenle() {
     try {
       depo.teklifKaydet({ ...t, teklifNo: no, tarih, kalemler, firma: depo.firmaOku() });
       if (p.no && p.no !== no) depo.teklifSil(p.no);
+      if (premium) musteriKaydet(t.musteri);
     } catch (e) {
       return setHata((e as Error).message);
     }
@@ -99,6 +113,13 @@ export default function TeklifDuzenle() {
         keyboardShouldPersistTaps="handled"
       >
         <Bolum baslik="Müşteri">
+          <Text
+            accessibilityRole="button"
+            style={s.sart}
+            onPress={() => router.push(premium ? { pathname: '/musteriler', params: { sec: '1' } } : '/premium')}
+          >
+            {premium ? 'Kayıtlı müşteriden seç →' : 'Kayıtlı müşteriden seç (Premium) →'}
+          </Text>
           <Alan etiket="Müşteri adı / firma" value={t.musteri.ad} onChangeText={(v) => musteri('ad', v)} placeholder="Ör. Ayşe Yılmaz" />
           <Alan etiket="Telefon" value={t.musteri.tel} onChangeText={(v) => musteri('tel', v)} keyboardType="phone-pad" />
           <Alan etiket="Adres" value={t.musteri.adres} onChangeText={(v) => musteri('adres', v)} />

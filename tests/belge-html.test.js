@@ -48,3 +48,19 @@ test('boş teklif çökmez', () => {
   assert.strictEqual(sonuc.genelToplam, 0);
   assert.match(html, /Henüz kalem eklenmedi/);
 });
+
+test('logo sadece istenince ve geçerli resimse basılır', () => {
+  const logo = 'data:image/png;base64,iVBORw0KGgo=';
+  const veri = { ...ornek, firma: { ...ornek.firma, logo } };
+  assert.ok(!BelgeHtml.olustur(veri).html.includes('<img'));
+  assert.match(BelgeHtml.olustur(veri, { logo: true }).html, /<img class="logo"/);
+  const kotu = { ...ornek, firma: { ad: 'X', logo: 'javascript:alert(1)' } };
+  assert.ok(!BelgeHtml.olustur(kotu, { logo: true }).html.includes('<img'));
+});
+
+test('şablonlar farklı stil ekler, bilinmeyen şablon klasik olur', () => {
+  const klasik = BelgeHtml.olustur(ornek).html;
+  assert.match(BelgeHtml.olustur(ornek, { sablon: 'modern' }).html, /#0f766e/);
+  assert.strictEqual(BelgeHtml.olustur(ornek, { sablon: 'yok' }).html, klasik);
+  assert.deepStrictEqual(Object.keys(BelgeHtml.SABLONLAR), ['klasik', 'modern', 'sade']);
+});

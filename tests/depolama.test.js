@@ -81,3 +81,10 @@ test('bozuk kayıt uygulamayı çökertmez, dolu hafıza anlaşılır hata verir
   const dolu = Depolama.olustur({ getItem: () => null, setItem: () => { throw new Error('QuotaExceededError'); } });
   assert.throws(() => dolu.firmaKaydet({ ad: 'x' }), /hafıza/);
 });
+
+test('azamiTeklif seçeneği daha fazla teklif saklamaya izin verir', () => {
+  const bellek = {};
+  const d = Depolama.olustur({ getItem: (k) => bellek[k] ?? null, setItem: (k, v) => { bellek[k] = v; } }, { azamiTeklif: 50 });
+  for (let i = 1; i <= 15; i++) d.teklifKaydet({ teklifNo: '2026-' + String(i).padStart(3, '0') });
+  assert.strictEqual(d.teklifler().length, 15);
+});

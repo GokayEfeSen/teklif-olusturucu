@@ -11,7 +11,9 @@
   var AZAMI_TEKLIF = 10;
   var YEDEK_SURUM = 1;
 
-  function olustur(depo) {
+  // secenek.azamiTeklif: saklanacak en fazla teklif sayısı (web: 10; telefon uygulaması daha fazlasını verebilir)
+  function olustur(depo, secenek) {
+    var azami = (secenek && secenek.azamiTeklif) || AZAMI_TEKLIF;
     function oku(anahtar, varsayilan) {
       try {
         var ham = depo.getItem(anahtar);
@@ -49,7 +51,7 @@
       var kayit = Object.assign({}, teklif, { kayitZamani: simdi || new Date().toISOString() });
       var liste = teklifler().filter(function (t) { return t.teklifNo !== kayit.teklifNo; });
       liste.unshift(kayit);
-      yaz(ANAHTAR.teklifler, liste.slice(0, AZAMI_TEKLIF));
+      yaz(ANAHTAR.teklifler, liste.slice(0, azami));
 
       // Otomatik numara kullanıldıysa sayacı ilerlet
       var m = /^(\d{4})-(\d+)$/.exec(kayit.teklifNo);
@@ -90,7 +92,7 @@
       if (veri.surum !== YEDEK_SURUM) throw new Error('Yedek sürümü desteklenmiyor.');
       if (veri.firma && typeof veri.firma !== 'object') throw new Error('Yedekteki firma bilgisi bozuk.');
       if (veri.teklifler && !Array.isArray(veri.teklifler)) throw new Error('Yedekteki teklif listesi bozuk.');
-      var liste = (veri.teklifler || []).filter(function (t) { return t && typeof t.teklifNo === 'string'; }).slice(0, AZAMI_TEKLIF);
+      var liste = (veri.teklifler || []).filter(function (t) { return t && typeof t.teklifNo === 'string'; }).slice(0, azami);
       var firma = veri.firma || {};
       if (firma.logo && !/^data:image\/(png|jpeg|webp);base64,/.test(firma.logo)) delete firma.logo;
       yaz(ANAHTAR.firma, firma);

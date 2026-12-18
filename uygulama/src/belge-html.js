@@ -62,13 +62,41 @@ var CSS = [
   '.notlar { margin-top: 16px; white-space: pre-wrap; break-inside: avoid; }',
   '.alt { margin-top: 24px; break-inside: avoid; }',
   '.fatura-degil { font-size: 8.5pt; color: #52606d; margin: 12px 0 0; }',
-  '.hazirlandi { font-size: 8pt; color: #9aa5b1; margin: 4px 0 0; }'
+  '.hazirlandi { font-size: 8pt; color: #9aa5b1; margin: 4px 0 0; }',
+  '.logo { max-width: 120px; max-height: 70px; margin-bottom: 6px; display: block; }',
+  '.firma-ust { display: flex; gap: 12px; align-items: flex-start; }'
 ].join('\n');
+
+// Görünüm şablonları (web'deki yazdir.css ile aynı renkler). Klasik ücretsiz, diğerleri premium.
+var SABLONLAR = {
+  klasik: { ad: 'Klasik', css: '' },
+  modern: {
+    ad: 'Modern',
+    css: [
+      '.ust { background: #0f766e; color: #fff; border-bottom: 0; padding: 14px; border-radius: 6px; }',
+      '.baslik-yazi, .ust dt, .ust dd { color: #fff; }',
+      '.logo { background: #fff; padding: 3px; border-radius: 4px; }',
+      'th { background: #e6f4f2; }',
+      '.genel { color: #0f766e; }'
+    ].join('\n')
+  },
+  sade: {
+    ad: 'Sade',
+    css: [
+      '.ust { border-bottom: 2px solid #111; }',
+      '.baslik-yazi { color: #111; }',
+      'th { background: #fff; border-bottom: 2px solid #111; }',
+      '.notlar { border: 1px solid #999; padding: 8px; }'
+    ].join('\n')
+  }
+};
 
 /*
  * olustur(veri, secenek)
  * veri: { firma, musteri, teklifNo, tarih, gecerlilik, kalemler, kdvDahil, iskonto, notlar }
  * secenek.hazirlandiNotu: ücretsiz sürümde belgenin en altına eklenen küçük not (boşsa eklenmez)
+ * secenek.logo: true ise firma.logo (data:image/...) belgeye konur (premium)
+ * secenek.sablon: 'klasik' | 'modern' | 'sade' (bilinmeyen değer klasik sayılır)
  * Dönen: { html, sonuc } — sonuc Hesap.hesapla() çıktısıdır.
  */
 function olustur(veri, secenek) {
@@ -84,6 +112,10 @@ function olustur(veri, secenek) {
     [f.tel, f.eposta].filter(Boolean).join(' · '),
     f.vd || f.vn ? [f.vd ? f.vd + ' V.D.' : '', f.vn ? 'No: ' + f.vn : ''].filter(Boolean).join(' – ') : ''
   ].filter(Boolean).map(function (s) { return '<div>' + kac(s) + '</div>'; }).join('');
+
+  var logo = secenek.logo && f.logo && /^data:image\/(png|jpe?g);base64,[A-Za-z0-9+\/=]+$/.test(f.logo)
+    ? '<img class="logo" alt="" src="' + f.logo + '">' : '';
+  var sablon = SABLONLAR[secenek.sablon] || SABLONLAR.klasik;
 
   var son = sonGecerlilik(veri.tarih, veri.gecerlilik);
   var bilgi = [['Teklif no', veri.teklifNo], ['Tarih', tarihBicim(veri.tarih)], ['Geçerlilik', son ? son + ' tarihine kadar' : '']]
@@ -118,8 +150,8 @@ function olustur(veri, secenek) {
 
   var html = '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>Fiyat teklifi ' + kac(veri.teklifNo) + '</title><style>' + CSS + '</style></head><body>' +
-    '<header class="ust"><div><div class="firma-ad">' + kac(f.ad || 'Firma adı') + '</div>' + firmaSatirlari + '</div>' +
+    '<title>Fiyat teklifi ' + kac(veri.teklifNo) + '</title><style>' + CSS + '\n' + sablon.css + '</style></head><body>' +
+    '<header class="ust"><div>' + logo + '<div class="firma-ad">' + kac(f.ad || 'Firma adı') + '</div>' + firmaSatirlari + '</div>' +
     '<div class="baslik"><div class="baslik-yazi">FİYAT TEKLİFİ</div><dl>' + bilgi + '</dl></div></header>' +
     '<section class="musteri"><div class="etiket">Sayın</div><div class="musteri-ad">' + kac(m.ad || '—') + '</div>' +
     [m.adres, m.tel].filter(Boolean).map(function (s) { return '<div>' + kac(s) + '</div>'; }).join('') + '</section>' +
@@ -136,4 +168,4 @@ function olustur(veri, secenek) {
   return { html: html, sonuc: sonuc };
 }
 
-module.exports = { olustur: olustur, kac: kac, sonGecerlilik: sonGecerlilik, tarihBicim: tarihBicim };
+module.exports = { olustur: olustur, SABLONLAR: SABLONLAR, kac: kac, sonGecerlilik: sonGecerlilik, tarihBicim: tarihBicim };

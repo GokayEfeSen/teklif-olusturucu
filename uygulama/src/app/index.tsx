@@ -8,11 +8,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Cip, Dugme, renk } from '../bilesenler';
 import { depoAl } from '../depo';
 import { BelgeHtml, Hesap, HazirKalemler, type Teklif } from '../ortak';
+import { UCRETSIZ_TEKLIF_SINIRI, usePremium } from '../premium';
 
 export default function Teklifler() {
   const alt = useSafeAreaInsets().bottom;
   const [liste, setListe] = useState<Teklif[]>([]);
   const [firmaVar, setFirmaVar] = useState(true);
+  const { premium } = usePremium();
+  const sinirda = !premium && liste.length >= UCRETSIZ_TEKLIF_SINIRI;
+
+  // Ücretsiz sürümde sınır dolduysa yeni teklif yerine Premium ekranı açılır
+  function yeniTeklif(meslek?: string) {
+    if (sinirda) router.push('/premium');
+    else router.push(meslek ? { pathname: '/teklif', params: { meslek } } : '/teklif');
+  }
 
   // Ekran her göründüğünde (ör. kayıttan dönünce) listeyi yenile
   useFocusEffect(
@@ -49,10 +58,22 @@ export default function Teklifler() {
             <Text style={s.baslik}>Hazır kalemlerle başla</Text>
             <View style={s.cipler}>
               {Object.keys(HazirKalemler).map((k) => (
-                <Cip key={k} yazi={HazirKalemler[k].ad} onPress={() => router.push({ pathname: '/teklif', params: { meslek: k } })} />
+                <Cip key={k} yazi={HazirKalemler[k].ad} onPress={() => yeniTeklif(k)} />
               ))}
             </View>
-            <Text style={s.baslik}>Kayıtlı teklifler</Text>
+            <View style={s.baslikSatir}>
+              <Text style={s.baslik}>Kayıtlı teklifler{premium ? '' : ' (' + liste.length + '/' + UCRETSIZ_TEKLIF_SINIRI + ')'}</Text>
+              <Text accessibilityRole="button" style={s.ustLink} onPress={() => router.push(premium ? '/musteriler' : '/premium')}>
+                {premium ? 'Müşteriler' : 'Premium'}
+              </Text>
+            </View>
+            {sinirda ? (
+              <Pressable style={s.uyari} onPress={() => router.push('/premium')} accessibilityRole="button">
+                <Text style={s.uyariYazi}>
+                  Ücretsiz sürümde {UCRETSIZ_TEKLIF_SINIRI} teklif saklanır. Yeni teklif için eskilerden birini silin ya da Premium’a geçin →
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
@@ -76,7 +97,7 @@ export default function Teklifler() {
         }}
       />
       <View style={[s.altCubuk, { paddingBottom: 12 + alt }]}>
-        <Dugme yazi="+ Yeni teklif" onPress={() => router.push('/teklif')} />
+        <Dugme yazi="+ Yeni teklif" onPress={() => yeniTeklif()} />
       </View>
     </View>
   );
@@ -86,6 +107,7 @@ const s = StyleSheet.create({
   ustLink: { color: renk.ana, fontSize: 16, fontWeight: '600', paddingHorizontal: 8 },
   uyari: { backgroundColor: '#fff7ed', borderColor: '#fdba74', borderWidth: 1, borderRadius: 10, padding: 14, marginBottom: 16 },
   uyariYazi: { color: '#7c2d12', fontSize: 15 },
+  baslikSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   baslik: { fontSize: 15, fontWeight: '700', color: renk.soluk, marginBottom: 8, marginTop: 4 },
   cipler: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 12 },
   bos: { color: renk.soluk, fontSize: 15, lineHeight: 22 },
