@@ -52,7 +52,7 @@ Temel teklif hazırlama ve PDF gönderme her zaman ücretsizdir.
 Bu uygulama fiyat teklifi hazırlar; resmî fatura, e-fatura veya e-arşiv fatura kesmez. KDV oranını her kalemde sen seçersin; doğru oran için mali müşavirine danış.
 
 Abonelik: Premium 1 yıllıktır ve dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. Mağaza hesabının ayarlarından istediğin zaman iptal edebilirsin.
-Gizlilik politikası: https://gokayefesen.github.io/teklif-olusturucu/gizlilik-politikasi/
+Gizlilik politikası: https://teklifdefteri.app/gizlilik-politikasi/
 Kullanım şartları (Apple standart EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ## Ekran görüntüleri (hazırlanacak)

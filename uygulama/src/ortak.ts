@@ -75,7 +75,7 @@ export const Depolama: {
 // Uygulama adı henüz kesin değil; karar verilince sadece burası değişir.
 export const UYGULAMA_ADI = 'Teklif Defteri';
 export type Musteri = { ad: string; tel: string; adres: string };
-export const SITE_ADRESI = 'https://gokayefesen.github.io/teklif-olusturucu/';
+export const SITE_ADRESI = 'https://teklifdefteri.app/';
 
 export function bugunIso(): string {
   const t = new Date();

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gokayefesen.github.io/teklif-olusturucu/sitemap.xml
+Sitemap: https://teklifdefteri.app/sitemap.xml

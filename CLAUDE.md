@@ -153,7 +153,7 @@ teklif-olusturucu/
 
 ## 7. Yayınlama
 
-- Web: GitHub Pages, https://gokayefesen.github.io/teklif-olusturucu/ (depo: GokayEfeSen/teklif-olusturucu). `main`'e her gönderimde testler çalışır, geçerse site yenilenir.
+- Web: GitHub Pages, https://teklifdefteri.app/ (depo: GokayEfeSen/teklif-olusturucu). `main`'e her gönderimde testler çalışır, geçerse site yenilenir.
 - Mobil: App Store ve Google Play. Mağaza bağlantıları `site.json` içindeki `magaza` alanına yazılınca web sitesindeki "uygulamayı indir" alanları kendiliğinden güncellenir.
 - Yayınlamadan, hesap açmadan veya GitHub'a göndermeden (push) önce proje sahibine sorulmalı.
 

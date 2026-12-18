@@ -8,7 +8,7 @@ Uygulamaya ileride analitik, reklam veya sunucu eklenirse bu formlar YENİDEN do
 - "Bu uygulamadan veri topluyor musunuz?" → **Hayır (Data Not Collected)**
   - Gerekçe: teklifler, firma bilgileri, logo ve müşteri listesi sadece telefonda saklanır; geliştiriciye iletilmez.
   - Satın alma Apple üzerinden yapılır; Apple'ın topladığı veri bu formda beyan edilmez.
-- Gizlilik politikası adresi: https://gokayefesen.github.io/teklif-olusturucu/gizlilik-politikasi/
+- Gizlilik politikası adresi: https://teklifdefteri.app/gizlilik-politikasi/
 
 ## App Store Connect → diğer sorular
 
