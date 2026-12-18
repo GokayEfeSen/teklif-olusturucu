@@ -1,11 +1,11 @@
 # Mağaza sayfası metinleri (taslak)
 
-> `{AD}` = uygulama adı (karar verilince doldurulacak). Karakter sınırları mağazaların kuralıdır.
+> Uygulama adı: Teklif Defteri (karar 18.12.2026). Karakter sınırları mağazaların kuralıdır.
 > Metinlerde "fatura keser", "e-fatura" gibi bir vaat YOK; uygulama sadece fiyat teklifi hazırlar.
 
 ## App Store (iOS)
 
-- **Ad (en fazla 30):** `{AD}: Fiyat Teklifi`
+- **Ad (en fazla 30):** `Teklif Defteri: Fiyat Teklifi`
 - **Alt başlık (en fazla 30):** `Dakikada PDF teklif hazırla`
 - **Tanıtım metni (en fazla 170):**
   `Müşterine kâğıt yerine düzgün bir PDF teklif gönder. Kalemleri yaz, KDV ve toplam kendiliğinden hesaplansın, WhatsApp'tan paylaş.`
@@ -16,7 +16,7 @@
 
 ## Google Play (Android)
 
-- **Ad (en fazla 30):** `{AD}: Fiyat Teklifi`
+- **Ad (en fazla 30):** `Teklif Defteri: Fiyat Teklifi`
 - **Kısa açıklama (en fazla 80):** `Dakikalar içinde KDV'li PDF fiyat teklifi hazırla, WhatsApp'tan gönder.`
 - **Kategori:** İş
 
@@ -44,7 +44,7 @@ PREMIUM (yıllık abonelik)
 • 3 görünüm şablonu
 • Sınırsız kayıtlı teklif (ücretsiz sürümde 3)
 • Müşteri listesi
-• PDF altındaki "{AD} ile hazırlandı" notu kalkar
+• PDF altındaki "Teklif Defteri ile hazırlandı" notu kalkar
 
 Temel teklif hazırlama ve PDF gönderme her zaman ücretsizdir.
 
@@ -67,6 +67,6 @@ Kullanım şartları (Apple standart EULA): https://www.apple.com/legal/internet
 
 - **Ürün kimliği:** `premium_yillik` (kodda `uygulama/src/premium.tsx` içinde; değiştirme)
 - **Tür:** otomatik yenilenen abonelik, süre 1 yıl
-- **Görünen ad:** `{AD} Premium (Yıllık)`
+- **Görünen ad:** `Teklif Defteri Premium (Yıllık)`
 - **Açıklama:** `Logo, şablonlar, sınırsız teklif ve müşteri listesi`
 - **Fiyat:** proje sahibi mağaza panelinden girer (uygulama fiyatı mağazadan okur, kodda fiyat yazmaz)

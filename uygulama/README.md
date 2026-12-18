@@ -1,4 +1,4 @@
-# Teklif Oluşturucu — telefon uygulaması (Expo)
+# Teklif Defteri — telefon uygulaması (Expo)
 
 Web sitesindeki hesap dosyalarını (`../src/js`) ortak kullanır: KDV, toplam ve "yazıyla" tutar tek yerde durur.
 

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Teklif Oluşturucu",
-    "slug": "teklif-olusturucu",
+    "name": "Teklif Defteri",
+    "slug": "teklif-defteri",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,7 +11,8 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDevelopmentRegion": "tr"
-      }
+      },
+      "bundleIdentifier": "com.gokayefesen.teklifdefteri"
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +22,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": []
+      "permissions": [],
+      "package": "com.gokayefesen.teklifdefteri"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -49,6 +51,6 @@
         }
       ]
     ],
-    "scheme": "teklifolusturucu"
+    "scheme": "teklifdefteri"
   }
 }

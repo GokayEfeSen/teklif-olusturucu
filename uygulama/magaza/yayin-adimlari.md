@@ -6,7 +6,8 @@
 
 ## 0. Önce karar
 
-- [ ] Uygulama adı kesinleşti → `app.json` içine ad ve kimlik yazılır (iOS `bundleIdentifier`, Android `package`). **Kimlik mağazaya girdikten sonra değiştirilemez.**
+- [x] Uygulama adı: **Teklif Defteri**. Alan adı: **teklifdefteri.app** (Cloudflare, 18.12.2026).
+- [x] Kimlik `app.json`'da: iOS `bundleIdentifier` ve Android `package` = **`com.gokayefesen.teklifdefteri`**. Mağazada uygulama kaydı açarken aynısını kullan; **kayıttan sonra değiştirilemez.**
 - [ ] Premium yıllık fiyatı (TL) belirlendi.
 
 ## 1. Hesaplar
